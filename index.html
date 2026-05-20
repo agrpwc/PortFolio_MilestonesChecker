@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Milestone Tracker — สาขาโรคพืช</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #F7F9FC;
+  --white:    #FFFFFF;
+  --ink:      #1A202C;
+  --ink2:     #4A5568;
+  --muted:    #A0AEC0;
+  --rule:     #E2E8F0;
+  --teal:     #0D7377;
+  --teal2:    #14A085;
+  --teal3:    #D0F0ED;
+  --gold:     #C07000;
+  --gold2:    #FEF3C7;
+  --red:      #C53030;
+  --red2:     #FFF5F5;
+  --green:    #276749;
+  --green2:   #C6F6D5;
+  --blue:     #2B6CB0;
+  --blue2:    #EBF4FF;
+  --purple:   #553C9A;
+  --purple2:  #EDE9FE;
+  --sans: 'Sarabun', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:var(--sans);color:var(--ink);font-size:15px;line-height:1.6;}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--teal);color:#fff;padding:.6rem 1.5rem;display:flex;justify-content:space-between;align-items:center;}
+.topbar-title{font-weight:700;font-size:1rem;letter-spacing:.02em;}
+.topbar-sub{font-family:var(--mono);font-size:.65rem;opacity:.75;letter-spacing:.1em;}
+
+/* ── TABS ── */
+.tabs{display:flex;background:var(--white);border-bottom:2px solid var(--rule);padding:0 1.5rem;gap:.25rem;}
+.tab{padding:.75rem 1.2rem;font-family:var(--sans);font-size:.9rem;font-weight:600;cursor:pointer;border:none;background:none;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;}
+.tab:hover{color:var(--ink);}
+.tab.active{color:var(--teal);border-bottom-color:var(--teal);}
+
+/* ── SECTION ── */
+.section{display:none;padding:1.5rem;max-width:900px;margin:0 auto;}
+.section.active{display:block;}
+
+/* ── CARD ── */
+.card{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:1.4rem;margin-bottom:1.2rem;}
+.card-title{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.25rem;}
+.card-sub{font-size:.82rem;color:var(--muted);margin-bottom:1.2rem;}
+
+/* ── FORM ELEMENTS ── */
+label{display:block;font-size:.8rem;font-weight:600;color:var(--ink2);margin-bottom:.3rem;margin-top:.9rem;}
+label:first-of-type{margin-top:0;}
+input[type=text],input[type=date],select,textarea{
+  width:100%;padding:.55rem .8rem;border:1px solid var(--rule);border-radius:6px;
+  font-family:var(--sans);font-size:.92rem;color:var(--ink);background:var(--bg);
+  transition:border .2s;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:#fff;}
+textarea{resize:vertical;min-height:72px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+
+/* ── PLO CHECKBOXES ── */
+.plo-checks{display:flex;flex-direction:column;gap:.5rem;margin-top:.4rem;}
+.plo-check{display:flex;align-items:flex-start;gap:.7rem;padding:.55rem .8rem;border:1px solid var(--rule);border-radius:6px;cursor:pointer;transition:all .2s;}
+.plo-check:hover{background:var(--teal3);border-color:var(--teal);}
+.plo-check.selected{background:var(--teal3);border-color:var(--teal);}
+.plo-check input[type=checkbox]{margin-top:.2rem;accent-color:var(--teal);width:16px;height:16px;flex-shrink:0;}
+.plo-check-text{font-size:.88rem;line-height:1.5;}
+.plo-badge{display:inline-block;font-family:var(--mono);font-size:.6rem;padding:.1rem .4rem;border-radius:3px;margin-right:.4rem;font-weight:500;}
+.ms-badge{background:var(--blue2);color:var(--blue);}
+.phd-badge{background:var(--purple2);color:var(--purple);}
+
+/* ── SUBMIT BTN ── */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.4rem;border:none;border-radius:6px;font-family:var(--sans);font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-primary{background:var(--teal);color:#fff;}
+.btn-primary:hover{background:var(--teal2);}
+.btn-sm{padding:.4rem .9rem;font-size:.82rem;}
+.btn-ghost{background:transparent;border:1px solid var(--rule);color:var(--ink2);}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+
+/* ── ENTRY LOG ── */
+.log-list{margin-top:1rem;}
+.log-item{border-bottom:1px solid var(--rule);padding:.9rem 0;display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:start;}
+.log-item:last-child{border-bottom:none;}
+.log-dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--teal);margin-top:.4rem;flex-shrink:0;}
+.log-main{}
+.log-title{font-weight:600;font-size:.92rem;}
+.log-meta{font-size:.78rem;color:var(--muted);margin-top:.1rem;}
+.log-date{font-family:var(--mono);font-size:.7rem;color:var(--muted);white-space:nowrap;}
+
+/* ── PLO PROGRESS ── */
+.plo-progress-card{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:1.2rem;margin-bottom:.9rem;}
+.plo-name{font-weight:600;font-size:.9rem;margin-bottom:.5rem;}
+.plo-bar-wrap{height:8px;background:var(--rule);border-radius:4px;overflow:hidden;margin-bottom:.3rem;}
+.plo-bar{height:100%;border-radius:4px;background:var(--teal);transition:width .8s ease;}
+.plo-stats{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;color:var(--muted);}
+
+/* ── MILESTONE ── */
+.ms-timeline{position:relative;padding-left:2rem;}
+.ms-timeline::before{content:'';position:absolute;left:.6rem;top:0;bottom:0;width:2px;background:var(--rule);}
+.ms-step{position:relative;margin-bottom:1.2rem;}
+.ms-step::before{content:'';position:absolute;left:-1.55rem;top:.3rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--rule);border:2px solid var(--white);box-shadow:0 0 0 2px var(--rule);}
+.ms-step.done::before{background:var(--green);box-shadow:0 0 0 2px var(--green2);}
+.ms-step.current::before{background:var(--teal);box-shadow:0 0 0 2px var(--teal3);}
+.ms-step.pending::before{background:var(--rule);}
+
+.ms-card{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.2rem;}
+.ms-card.done{border-left:3px solid var(--green);}
+.ms-card.current{border-left:3px solid var(--teal);background:#FAFFFE;}
+.ms-card.pending{border-left:3px solid var(--rule);}
+
+.ms-header{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.5rem;}
+.ms-title{font-weight:700;font-size:.95rem;}
+.ms-status{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;padding:.2rem .6rem;border-radius:3px;white-space:nowrap;flex-shrink:0;}
+.status-done{background:var(--green2);color:var(--green);}
+.status-current{background:var(--teal3);color:var(--teal);}
+.status-pending{background:var(--rule);color:var(--muted);}
+.ms-desc{font-size:.85rem;color:var(--ink2);line-height:1.6;}
+.ms-reqs{margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.4rem;}
+.req-tag{font-size:.75rem;padding:.15rem .5rem;border-radius:3px;background:var(--bg);border:1px solid var(--rule);color:var(--ink2);}
+
+/* ── ADVISOR ── */
+.student-row{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;border-bottom:1px solid var(--rule);cursor:pointer;transition:background .2s;}
+.student-row:hover{background:var(--bg);}
+.student-row:last-child{border-bottom:none;}
+.s-name{font-weight:600;font-size:.9rem;}
+.s-meta{font-size:.78rem;color:var(--muted);}
+.s-pills{display:flex;gap:.4rem;flex-wrap:wrap;}
+.s-pill{font-size:.72rem;padding:.15rem .5rem;border-radius:3px;}
+.pill-ok{background:var(--green2);color:var(--green);}
+.pill-warn{background:var(--gold2);color:var(--gold);}
+.pill-risk{background:var(--red2);color:var(--red);}
+
+/* ── LEVEL TOGGLE ── */
+.level-toggle{display:flex;gap:.5rem;margin-bottom:1.2rem;}
+.lv-btn{padding:.45rem 1rem;border:1.5px solid var(--rule);border-radius:20px;font-size:.82rem;font-weight:600;cursor:pointer;background:var(--white);color:var(--muted);transition:all .2s;}
+.lv-btn.active{border-color:var(--teal);color:var(--teal);background:var(--teal3);}
+.lv-btn.phd-btn.active{border-color:var(--purple);color:var(--purple);background:var(--purple2);}
+
+/* ── INFO BOX ── */
+.info-box{background:var(--blue2);border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:.7rem 1rem;font-size:.82rem;color:var(--blue);margin-bottom:1rem;line-height:1.6;}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--muted);}
+.empty-icon{font-size:2.5rem;margin-bottom:.5rem;}
+.empty-text{font-size:.9rem;}
+
+/* ── SECTION HEADER ── */
+.sec-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.sec-title{font-size:1.05rem;font-weight:700;color:var(--ink);}
+
+@media(max-width:600px){
+  .row2,.row3{grid-template-columns:1fr;}
+  .tabs{overflow-x:auto;padding:0 .5rem;}
+  .tab{white-space:nowrap;padding:.7rem .9rem;font-size:.82rem;}
+  .section{padding:1rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="topbar-title">Portfolio Milestone Tracker</div>
+    <div class="topbar-sub">หลักสูตรบัณฑิตศึกษา · สาขาโรคพืช · มก.กำแพงแสน</div>
+  </div>
+  <div style="font-family:var(--mono);font-size:.65rem;opacity:.6;" id="today-date"></div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('entry')">📝 บันทึกหลักฐาน</button>
+  <button class="tab" onclick="show('progress')">📊 ติดตาม PLO</button>
+  <button class="tab" onclick="show('milestone')">🎯 Milestone</button>
+  <button class="tab" onclick="show('advisor')">👩‍🏫 มุมมองอาจารย์</button>
+</div>
+
+<!-- ══ TAB 1: ENTRY ══ -->
+<div id="entry" class="section active">
+
+  <div class="card">
+    <div class="card-title">บันทึกหลักฐานใหม่</div>
+    <div class="card-sub">กรอกทุกครั้งที่ทำงานสำคัญเสร็จ · ใช้ได้ทั้ง ป.โท และ ป.เอก</div>
+
+    <div class="row2">
+      <div>
+        <label>ชื่อ-นามสกุล</label>
+        <input type="text" id="inp-name" placeholder="ชื่อนิสิต">
+      </div>
+      <div>
+        <label>ระดับการศึกษา</label>
+        <select id="inp-level" onchange="updatePLOList()">
+          <option value="ms">ปริญญาโท (วท.ม.)</option>
+          <option value="phd">ปริญญาเอก (ปร.ด.)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label>วันที่บันทึก</label>
+        <input type="date" id="inp-date">
+      </div>
+      <div>
+        <label>ประเภทหลักฐาน</label>
+        <select id="inp-type">
+          <option value="">-- เลือกประเภท --</option>
+          <option>งานวิจัย / วิทยานิพนธ์</option>
+          <option>บทความ / Publication</option>
+          <option>การนำเสนอ (Seminar/Conference)</option>
+          <option>Lab work / ทดลอง</option>
+          <option>Field work / สำรวจแปลง</option>
+          <option>AI Skills / เครื่องมือดิจิทัล</option>
+          <option>กิจกรรมวิชาการ</option>
+          <option>อื่นๆ</option>
+        </select>
+      </div>
+    </div>
+
+    <label>ชื่อ / รายละเอียดหลักฐาน</label>
+    <input type="text" id="inp-title" placeholder="เช่น ส่ง Chapter 2 ให้อาจารย์ที่ปรึกษาแล้ว">
+
+    <label>PLO ที่สัมพันธ์ (เลือกได้มากกว่า 1)</label>
+    <div class="plo-checks" id="plo-checks"></div>
+
+    <label>สิ่งที่เรียนรู้ / ผลที่ได้</label>
+    <textarea id="inp-note" placeholder="เช่น ฝึกใช้ BLAST วิเคราะห์ลำดับ 16S rRNA ได้ด้วยตนเองเป็นครั้งแรก"></textarea>
+
+    <div style="margin-top:1.2rem;display:flex;gap:.8rem;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="saveEntry()">💾 บันทึกหลักฐาน</button>
+      <button class="btn btn-ghost" onclick="clearForm()">ล้างฟอร์ม</button>
+    </div>
+  </div>
+
+  <!-- LOG LIST -->
+  <div class="sec-header">
+    <div class="sec-title">หลักฐานล่าสุด</div>
+    <button class="btn btn-ghost btn-sm" onclick="clearLog()">ล้างทั้งหมด</button>
+  </div>
+  <div id="log-list">
+    <div class="empty"><div class="empty-icon">📂</div><div class="empty-text">ยังไม่มีหลักฐานที่บันทึก</div></div>
+  </div>
+
+</div>
+
+<!-- ══ TAB 2: PLO PROGRESS ══ -->
+<div id="progress" class="section">
+  <div class="level-toggle">
+    <button class="lv-btn active" id="prog-ms" onclick="setProgLevel('ms')">ปริญญาโท</button>
+    <button class="lv-btn phd-btn" id="prog-phd" onclick="setProgLevel('phd')">ปริญญาเอก</button>
+  </div>
+
+  <div class="info-box" id="prog-info">
+    แสดง PLO ของหลักสูตร <strong>ปริญญาโท</strong> · ความก้าวหน้าคำนวณจากจำนวนหลักฐานที่บันทึกต่อ PLO
+  </div>
+
+  <div id="plo-progress-list"></div>
+</div>
+
+<!-- ══ TAB 3: MILESTONE ══ -->
+<div id="milestone" class="section">
+  <div class="level-toggle">
+    <button class="lv-btn active" id="ms-btn-ms" onclick="setMsLevel('ms')">ปริญญาโท</button>
+    <button class="lv-btn phd-btn" id="ms-btn-phd" onclick="setMsLevel('phd')">ปริญญาเอก</button>
+  </div>
+
+  <div id="milestone-list"></div>
+</div>
+
+<!-- ══ TAB 4: ADVISOR ══ -->
+<div id="advisor" class="section">
+  <div class="card">
+    <div class="card-title">ภาพรวมนิสิตทั้งหมด</div>
+    <div class="card-sub">สรุปจากหลักฐานที่บันทึกในระบบ</div>
+    <div id="student-list">
+      <div class="empty"><div class="empty-icon">👥</div><div class="empty-text">ยังไม่มีข้อมูลนิสิต · รอนิสิตบันทึกหลักฐานก่อน</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">สถิติภาพรวม</div>
+    <div id="stats-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:.5rem;">
+      <div style="text-align:center;padding:1rem;background:var(--bg);border-radius:6px;">
+        <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--teal);" id="stat-entries">0</div>
+        <div style="font-size:.78rem;color:var(--muted);">หลักฐานทั้งหมด</div>
+      </div>
+      <div style="text-align:center;padding:1rem;background:var(--bg);border-radius:6px;">
+        <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--blue);" id="stat-students">0</div>
+        <div style="font-size:.78rem;color:var(--muted);">นิสิตที่บันทึก</div>
+      </div>
+      <div style="text-align:center;padding:1rem;background:var(--bg);border-radius:6px;">
+        <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--green);" id="stat-plo">0</div>
+        <div style="font-size:.78rem;color:var(--muted);">PLO ที่มีหลักฐาน</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const PLOs = {
+  ms: [
+    { id:'ms1', label:'PLO 1', text:'ความรู้บูรณาการด้านโรคพืช · สามารถวินิจฉัย วิเคราะห์ และอธิบายกระบวนการเกิดโรคพืชอย่างเป็นระบบ' },
+    { id:'ms2', label:'PLO 2', text:'ทักษะวิจัย · ออกแบบ ดำเนินการ และนำเสนอการวิจัยทางโรคพืชที่มีคุณภาพระดับสากลได้อย่างอิสระ' },
+    { id:'ms3', label:'PLO 3', text:'เทคโนโลยีและ AI · ประยุกต์เครื่องมือดิจิทัลและปัญญาประดิษฐ์ในงานโรคพืชอย่างมีวิจารณญาณ' },
+    { id:'ms4', label:'PLO 4', text:'การสื่อสารวิชาการ · นำเสนองานวิจัยและสื่อสารองค์ความรู้ทั้งภาษาไทยและอังกฤษได้อย่างมีประสิทธิภาพ' },
+    { id:'ms5', label:'PLO 5', text:'จริยธรรม · แสดงความรับผิดชอบต่อสังคม สิ่งแวดล้อม และจรรยาบรรณนักวิจัยในทุกกิจกรรมวิชาการ' },
+  ],
+  phd: [
+    { id:'phd1', label:'PLO 1', text:'การสร้างองค์ความรู้ใหม่ · ริเริ่มและดำเนินงานวิจัยขั้นแนวหน้าที่สร้างองค์ความรู้ใหม่ในสาขาโรคพืชระดับนานาชาติ' },
+    { id:'phd2', label:'PLO 2', text:'การคิดเชิงวิพากษ์ · วิเคราะห์ ประเมิน และสังเคราะห์ข้อมูลที่ซับซ้อนเพื่อแก้ปัญหาโรคพืชที่ยังไม่มีคำตอบ' },
+    { id:'phd3', label:'PLO 3', text:'อิสรภาพทางวิจัย · ตั้งคำถามวิจัยด้วยตนเอง ออกแบบแผนการทดลอง และดำเนินการวิจัยโดยไม่ต้องพึ่งพาผู้อื่น' },
+    { id:'phd4', label:'PLO 4', text:'ผลกระทบทางวิชาการ · ตีพิมพ์และนำเสนองานวิจัยในวารสารและเวทีระดับนานาชาติ สร้างผลกระทบที่วัดได้' },
+    { id:'phd5', label:'PLO 5', text:'ความเป็นผู้นำทางวิชาการ · แสดงภาวะผู้นำในการทำงานวิจัยร่วม นำทีม และมีส่วนร่วมพัฒนาชุมชนวิชาการ' },
+  ]
+};
+
+const MILESTONES = {
+  ms: [
+    { title:'จบ Coursework', req:['ผ่านทุกรายวิชาในแผน','GPA ≥ 3.00','ชั่วโมงกิจกรรมวิชาการ ≥ 10 ชม.'], status:'done', time:'ภาคเรียนที่ 1–2' },
+    { title:'เสนอหัวข้อวิทยานิพนธ์', req:['Proposal เสร็จสมบูรณ์','ผ่านการพิจารณาของคณะกรรมการ','Review วรรณกรรมครบถ้วน'], status:'current', time:'ปีที่ 1 ปลาย' },
+    { title:'สอบ Comprehensive / Qualify', req:['บทที่ 1–3 เสร็จ','อาจารย์ที่ปรึกษาเห็นชอบ','สมัครสอบอย่างเป็นทางการ'], status:'pending', time:'ปีที่ 2 ต้น' },
+    { title:'Defend วิทยานิพนธ์', req:['บทที่ 1–5 สมบูรณ์','ส่ง draft ล่วงหน้า 2 สัปดาห์','ชำระค่าธรรมเนียม'], status:'pending', time:'ปีที่ 2 ปลาย' },
+  ],
+  phd: [
+    { title:'ผ่าน Qualifying Examination', req:['สอบข้อเขียนและปากเปล่า','แสดงความเชี่ยวชาญเฉพาะสาขา','คณะกรรมการเห็นชอบ'], status:'done', time:'ปีที่ 1' },
+    { title:'เสนอ Dissertation Proposal', req:['Research gap ชัดเจน','Methodology ครบถ้วน','ผ่านคณะกรรมการ ≥ 3 คน'], status:'current', time:'ปีที่ 1–2' },
+    { title:'Dissertation Progress Review', req:['บทที่ 1–3 draft เสร็จ','ข้อมูลเบื้องต้นมีนัยสำคัญ','ส่งบทความ ≥ 1 ฉบับ'], status:'pending', time:'ปีที่ 2–3' },
+    { title:'Dissertation Defense', req:['บทความตีพิมพ์ ≥ 1 ฉบับในวารสาร Q1/Q2','Dissertation ฉบับสมบูรณ์','คณะกรรมการ ≥ 5 คน เห็นชอบ'], status:'pending', time:'ปีที่ 3–4' },
+  ]
+};
+
+// ── STATE ──
+let entries = JSON.parse(localStorage.getItem('pp_entries') || '[]');
+let currentLevel = 'ms';
+let progLevel = 'ms';
+let msLevel = 'ms';
+
+// ── INIT ──
+document.getElementById('inp-date').value = new Date().toISOString().split('T')[0];
+document.getElementById('today-date').textContent = new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+updatePLOList();
+renderLog();
+renderProgress();
+renderMilestone();
+renderAdvisor();
+
+function show(id) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function updatePLOList() {
+  const level = document.getElementById('inp-level').value;
+  const container = document.getElementById('plo-checks');
+  container.innerHTML = PLOs[level].map(p=>`
+    <label class="plo-check" onclick="togglePLO(this)">
+      <input type="checkbox" value="${p.id}">
+      <div class="plo-check-text">
+        <span class="plo-badge ${level}-badge">${p.label}</span>${p.text}
+      </div>
+    </label>
+  `).join('');
+}
+
+function togglePLO(el) {
+  el.classList.toggle('selected');
+}
+
+function saveEntry() {
+  const name = document.getElementById('inp-name').value.trim();
+  const level = document.getElementById('inp-level').value;
+  const date = document.getElementById('inp-date').value;
+  const type = document.getElementById('inp-type').value;
+  const title = document.getElementById('inp-title').value.trim();
+  const note = document.getElementById('inp-note').value.trim();
+  const plos = [...document.querySelectorAll('#plo-checks input:checked')].map(c=>c.value);
+
+  if (!name || !title || !date) { alert('กรุณากรอก ชื่อ, วันที่ และชื่อหลักฐาน'); return; }
+
+  entries.unshift({ name, level, date, type, title, note, plos, id: Date.now() });
+  localStorage.setItem('pp_entries', JSON.stringify(entries));
+
+  clearForm();
+  renderLog();
+  renderProgress();
+  renderAdvisor();
+  alert('✅ บันทึกหลักฐานเรียบร้อย');
+}
+
+function clearForm() {
+  document.getElementById('inp-name').value = '';
+  document.getElementById('inp-title').value = '';
+  document.getElementById('inp-note').value = '';
+  document.getElementById('inp-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('inp-type').value = '';
+  document.querySelectorAll('#plo-checks .plo-check').forEach(el=>el.classList.remove('selected'));
+  document.querySelectorAll('#plo-checks input').forEach(el=>el.checked=false);
+}
+
+function clearLog() {
+  if (!confirm('ลบหลักฐานทั้งหมดใช่หรือไม่?')) return;
+  entries = [];
+  localStorage.removeItem('pp_entries');
+  renderLog(); renderProgress(); renderAdvisor();
+}
+
+function renderLog() {
+  const el = document.getElementById('log-list');
+  if (!entries.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">📂</div><div class="empty-text">ยังไม่มีหลักฐานที่บันทึก</div></div>';
+    return;
+  }
+  el.innerHTML = '<div class="log-list">' + entries.slice(0,20).map(e=>`
+    <div class="log-item">
+      <div class="log-dot"></div>
+      <div class="log-main">
+        <div class="log-title">${e.title}</div>
+        <div class="log-meta">👤 ${e.name} · 📁 ${e.type||'ไม่ระบุ'} · <span class="plo-badge ${e.level}-badge">${e.level==='ms'?'ป.โท':'ป.เอก'}</span></div>
+        ${e.note ? `<div style="font-size:.8rem;color:var(--ink2);margin-top:.25rem;">${e.note}</div>` : ''}
+      </div>
+      <div class="log-date">${e.date}</div>
+    </div>
+  `).join('') + '</div>';
+}
+
+function setProgLevel(level) {
+  progLevel = level;
+  document.getElementById('prog-ms').classList.toggle('active', level==='ms');
+  document.getElementById('prog-phd').classList.toggle('active', level==='phd');
+  document.getElementById('prog-info').innerHTML = `แสดง PLO ของหลักสูตร <strong>${level==='ms'?'ปริญญาโท':'ปริญญาเอก'}</strong> · ความก้าวหน้าคำนวณจากจำนวนหลักฐานที่บันทึกต่อ PLO`;
+  renderProgress();
+}
+
+function renderProgress() {
+  const list = document.getElementById('plo-progress-list');
+  const ploList = PLOs[progLevel];
+  const levelEntries = entries.filter(e=>e.level===progLevel);
+  const counts = {};
+  ploList.forEach(p=>counts[p.id]=0);
+  levelEntries.forEach(e=>(e.plos||[]).forEach(pid=>{ if(counts[pid]!==undefined) counts[pid]++; }));
+  const maxCount = Math.max(1, ...Object.values(counts));
+
+  list.innerHTML = ploList.map(p=>{
+    const count = counts[p.id];
+    const pct = Math.min(100, Math.round(count/Math.max(maxCount,3)*100));
+    return `
+      <div class="plo-progress-card">
+        <div class="plo-name"><span class="plo-badge ${progLevel}-badge">${p.label}</span>${p.text}</div>
+        <div class="plo-bar-wrap"><div class="plo-bar" style="width:${pct}%"></div></div>
+        <div class="plo-stats"><span>${count} หลักฐาน</span><span>${pct}%</span></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function setMsLevel(level) {
+  msLevel = level;
+  document.getElementById('ms-btn-ms').classList.toggle('active', level==='ms');
+  document.getElementById('ms-btn-phd').classList.toggle('active', level==='phd');
+  renderMilestone();
+}
+
+function renderMilestone() {
+  const list = document.getElementById('milestone-list');
+  list.innerHTML = '<div class="ms-timeline">' + MILESTONES[msLevel].map((m,i)=>`
+    <div class="ms-step ${m.status}">
+      <div class="ms-card ${m.status}">
+        <div class="ms-header">
+          <div class="ms-title">จุดที่ ${i+1} · ${m.title}</div>
+          <div class="ms-status status-${m.status}">${m.status==='done'?'✅ ผ่านแล้ว':m.status==='current'?'⏳ กำลังดำเนิน':'🔲 รอ'}</div>
+        </div>
+        <div class="ms-desc" style="font-size:.78rem;color:var(--muted);margin-bottom:.5rem;">⏰ ${m.time}</div>
+        <div class="ms-desc">เงื่อนไข / สิ่งที่ต้องมี:</div>
+        <div class="ms-reqs">${m.req.map(r=>`<span class="req-tag">✓ ${r}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('') + '</div>';
+}
+
+function renderAdvisor() {
+  const el = document.getElementById('student-list');
+  const nameMap = {};
+  entries.forEach(e=>{
+    if(!nameMap[e.name]) nameMap[e.name]={name:e.name,level:e.level,count:0,ploSet:new Set()};
+    nameMap[e.name].count++;
+    (e.plos||[]).forEach(p=>nameMap[e.name].ploSet.add(p));
+  });
+  const students = Object.values(nameMap);
+
+  if (!students.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">👥</div><div class="empty-text">ยังไม่มีข้อมูลนิสิต</div></div>';
+  } else {
+    el.innerHTML = students.map(s=>{
+      const ploTotal = PLOs[s.level].length;
+      const ploCovered = s.ploSet.size;
+      const status = ploCovered >= ploTotal ? 'ok' : ploCovered >= Math.ceil(ploTotal/2) ? 'warn' : 'risk';
+      const statusLabel = status==='ok'?'ครบ PLO':status==='warn'?'ระวัง':'ต้องดูแล';
+      return `
+        <div class="student-row">
+          <div>
+            <div class="s-name">${s.name}</div>
+            <div class="s-meta">${s.level==='ms'?'ปริญญาโท':'ปริญญาเอก'} · ${s.count} หลักฐาน</div>
+          </div>
+          <div class="s-pills">
+            <span class="s-pill pill-${status}">${statusLabel}</span>
+            <span class="s-pill" style="background:var(--bg);border:1px solid var(--rule);color:var(--ink2);">PLO ${ploCovered}/${ploTotal}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const ploSet = new Set();
+  entries.forEach(e=>(e.plos||[]).forEach(p=>ploSet.add(p)));
+  const names = new Set(entries.map(e=>e.name));
+  document.getElementById('stat-entries').textContent = entries.length;
+  document.getElementById('stat-students').textContent = names.size;
+  document.getElementById('stat-plo').textContent = ploSet.size;
+}
+</script>
+</body>
+</html>
